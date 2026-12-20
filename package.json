@@ -14,7 +14,8 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE-FONT"
   ],
   "scripts": {
     "dev": "vite --mode demo",
@@ -79,7 +80,7 @@
     },
     {
       "path": "dist/style.css",
-      "limit": "25 kB"
+      "limit": "18 kB"
     }
   ]
 }

@@ -16,7 +16,7 @@ Guidance for Claude Code and contributors working in this repository.
 - `tests/` — Vitest tests (currently string checks against source and `dist/style.css`)
 
 Build output (`dist/`, ESM only): `index.js`, `style.css`. The font (Press Start 2P via
-`@fontsource`) and cursor PNGs are inlined into `style.css` as data URIs.
+`@fontsource`, woff2 only, declared in `src/font.css`) and cursor PNGs are inlined into `style.css` as data URIs.
 
 ## Commands
 
@@ -65,9 +65,9 @@ Rolldown tree-shake `src/touch.ts` out of the build.
 
 ### 3. Bundle size
 
-- [ ] Inline only woff2 (drop the woff fallback) — `style.css` is at 22.7 / 25 kB
-- [ ] Document CSP requirements (`font-src data:`, `img-src data:`) in README
-- [ ] Add OFL license notice for Press Start 2P
+- [x] Inline only woff2 via own `src/font.css` — `style.css` 22.7 → 16.5 kB, budget lowered to 18 kB
+- [x] Document CSP requirements (`font-src data:`, `img-src data:`) in README
+- [x] Add OFL license notice for Press Start 2P (`LICENSE-FONT`, shipped in the npm package)
 
 ### 4. CI / GitHub Actions
 
@@ -83,7 +83,7 @@ Rolldown tree-shake `src/touch.ts` out of the build.
 - [ ] Add Stylelint (`stylelint-config-standard`) for `src/**/*.css`
 - [ ] Visual regression tests with Playwright against the demo
 - [ ] Migrate `tseslint.config()` to `defineConfig` from `eslint/config`
-- [ ] Use `import.meta.dirname` instead of `__dirname`
+- [x] Use `import.meta.dirname` instead of `__dirname`
 
 ### 6. Automation
 

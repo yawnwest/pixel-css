@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest'
 import { existsSync, readFileSync } from 'fs'
 import { resolve } from 'path'
 
-const dist = readFileSync(resolve(__dirname, '../dist/style.css'), 'utf-8')
+const dist = readFileSync(resolve(import.meta.dirname, '../dist/style.css'), 'utf-8')
 
 describe('dist/index.js', () => {
-  const entry = readFileSync(resolve(__dirname, '../dist/index.js'), 'utf-8')
+  const entry = readFileSync(resolve(import.meta.dirname, '../dist/index.js'), 'utf-8')
 
   it('imports the stylesheet', () => {
     expect(entry.startsWith(`import './style.css';`)).toBe(true)
@@ -16,7 +16,7 @@ describe('dist/index.js', () => {
   })
 
   it('ships ESM only', () => {
-    expect(existsSync(resolve(__dirname, '../dist/index.cjs'))).toBe(false)
+    expect(existsSync(resolve(import.meta.dirname, '../dist/index.cjs'))).toBe(false)
   })
 })
 
@@ -29,6 +29,12 @@ describe('dist/style.css', () => {
 
   it('contains font token', () => {
     expect(dist).toContain('--font-pixel')
+  })
+
+  it('inlines the font as woff2 only', () => {
+    expect(dist).toContain('font-family:"Press Start 2P"')
+    expect(dist).toContain('data:font/woff2;base64,')
+    expect(dist).not.toContain('data:font/woff;base64,')
   })
 
   it('contains base styles', () => {

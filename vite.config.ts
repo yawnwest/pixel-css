@@ -24,11 +24,14 @@ export default defineConfig(({ mode }) => ({
     strictPort: true,
   },
   build: {
-    outDir: mode === 'demo' ? resolve(__dirname, 'dist-demo') : resolve(__dirname, 'dist'),
+    outDir:
+      mode === 'demo'
+        ? resolve(import.meta.dirname, 'dist-demo')
+        : resolve(import.meta.dirname, 'dist'),
     emptyOutDir: true,
     ...(mode !== 'demo' && {
       lib: {
-        entry: resolve(__dirname, 'src/index.ts'),
+        entry: resolve(import.meta.dirname, 'src/index.ts'),
         fileName: 'index',
         formats: ['es'],
       },
