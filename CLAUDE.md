@@ -56,7 +56,10 @@ Releases are automated with release-please (`.github/workflows/publish.yml`):
    to npm via trusted publishing (OIDC). The workflow file name `publish.yml` is registered
    on npmjs.com — do not rename it.
 
-With squash merges, only the PR title ends up on `main`, so it must be a Conventional Commit.
+The repo only allows squash merges, so only the squash commit message ends up on `main`. Use
+a Conventional Commit as its subject. If a PR bundles several user-facing changes, list each as
+its own Conventional Commit line at the end of the squash message body (release-please reads
+them), including any `BREAKING CHANGE:` footer.
 
 ## Roadmap: tooling modernization
 
