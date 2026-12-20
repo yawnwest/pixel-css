@@ -33,7 +33,11 @@ pnpm size           # size-limit (brotli: index.js 1 kB, style.css 18 kB)
 
 ## Conventions
 
-- Package manager: pnpm. Node version is pinned in `.nvmrc` (26, current LTS; move on to the
+- Package manager: pnpm 12, pinned in `packageManager` (the lockfile also locks pnpm itself).
+  Dependabot does not update that field: check `pnpm view pnpm version` now and then. pnpm
+  installs no package younger than one day (`minimumReleaseAge`); if an install fails with
+  `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`, wait or run `pnpm clean --lockfile && pnpm install`.
+- Node version is pinned in `.nvmrc` (26, current LTS; move on to the
   next LTS each October). Keep `@types/node` on the same major: Dependabot ignores its major
   updates, so bump it together with `.nvmrc`.
 - TypeScript runs side by side: `typescript` is aliased to `@typescript/typescript6` (TS 6 API
@@ -42,7 +46,9 @@ pnpm size           # size-limit (brotli: index.js 1 kB, style.css 18 kB)
   Dependabot does not see npm aliases: update both by hand.
 - size-limit uses `@size-limit/file` (brotli size of the shipped files). The bundling presets
   use Rolldown, which can no longer bundle CSS.
-- Conventional Commits, enforced by commitlint via husky; lint-staged runs eslint/prettier on commit.
+- Conventional Commits: commitlint checks local commits (husky), `.github/workflows/pr-title.yml`
+  checks PR titles (they become the squash commit on `main`). lint-staged runs
+  eslint/stylelint/prettier on commit.
 - Prettier: no semicolons, single quotes, trailing commas (es5), print width 100.
 - Work on a feature branch, never directly on `main`.
 
@@ -60,7 +66,8 @@ the rest via npm trusted publishing (OIDC).
 The workflow file name `publish.yml` is registered on npmjs.com — do not rename it.
 
 The repo only allows squash merges, so the PR title becomes the commit on `main` and shows up
-in the generated release notes. Use a Conventional Commit as the PR title.
+in the generated release notes. Use a Conventional Commit as the PR title (checked
+in CI).
 
 release-please was tried for 0.6.0 and dropped (2026-12-20): too many moving parts for a
 one-person project (bot PRs, a token so CI runs on them, its own file formats).
@@ -122,3 +129,29 @@ Rolldown tree-shake `src/touch.ts` out of the build.
 - [x] Evaluated Biome 2.6 (2026-12-20): not adopted. Lint+format ~0.2 s vs ~1.6 s, which does
       not matter at this size; its formatter would rewrite ~200 lines (mostly demo HTML and CSS),
       and its CSS linting is narrower than Stylelint. Revisit if the project grows.
+
+## Review 2026-12-20: decisions
+
+Code and tooling review, decided point by point with the user.
+
+Done:
+
+- [x] Panel header uses `translate` like the rest of the library (was `transform`)
+- [x] pnpm 10.32 → 12.30
+- [x] `engines.node` `>=20` → `>=24` (Node 20 and 22 are out of or near end of life)
+- [x] PR title check in CI (`pr-title.yml`); commitlint stays for local commits
+
+To test first (user), then decide — a comparison page in the demo is planned:
+
+- [ ] Focus ring on `.input`/textarea/select is clipped by `clip-path` (invisible keyboard focus)
+- [ ] Dark mode: no `color-scheme`, native controls stay light; proposal `light-dark()` + `color-scheme`
+- [ ] Contrast below WCAG AA: `.text-warning` 1.77:1, placeholder 1.74:1, `.text-success` 3.18:1,
+      `.btn-neutral` 3.54:1, `.btn` 4.16:1, `.text-destructive` on dark 3.81:1 — show alternatives
+- [ ] Headings are faux-bold (`font-weight: bold`, font has only 400) — compare with normal weight
+- [ ] Touch: does a button stay pressed while scrolling on iOS? Test with `pnpm serve` on an iPhone
+
+Planned for 0.7.0:
+
+- [ ] Cascade layers (`@layer`) so users can override library styles without specificity fights
+
+Decided against: grouping the generated release notes via `.github/release.yml`.

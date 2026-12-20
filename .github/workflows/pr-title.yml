@@ -1,0 +1,29 @@
+# With squash merges only the PR title ends up on main and in the release notes,
+# so it must be a Conventional Commit. Types match @commitlint/config-conventional.
+name: PR Title
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Conventional Commit format
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          types='build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test'
+          if [[ "$TITLE" =~ ^($types)(\([a-z0-9._/-]+\))?!?:\ [^[:space:]].*$ ]]; then
+            echo "OK: $TITLE"
+          else
+            echo "::error::PR title is not a Conventional Commit: '$TITLE'"
+            echo "Expected '<type>(<optional scope>): <description>', e.g. 'fix: …' or 'feat(button)!: …'"
+            echo "Allowed types: ${types//|/, }"
+            exit 1
+          fi
