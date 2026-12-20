@@ -6,28 +6,34 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: 'pnpm'
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Typecheck
         run: pnpm typecheck
-
-      - name: Build & Unit Tests
-        run: pnpm test:ci
 
       - name: Lint
         run: pnpm lint
@@ -35,5 +41,14 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
+      - name: Build
+        run: pnpm build
+
+      - name: Unit tests
+        run: pnpm exec vitest run
+
       - name: Bundle size
-        run: pnpm size
+        run: pnpm exec size-limit
+
+      - name: Package lint
+        run: pnpm lint:package

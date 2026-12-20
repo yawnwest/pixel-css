@@ -40,8 +40,21 @@ pnpm size           # size-limit (25 kB brotli budget per file)
   use Rolldown, which can no longer bundle CSS.
 - Conventional Commits, enforced by commitlint via husky; lint-staged runs eslint/prettier on commit.
 - Prettier: no semicolons, single quotes, trailing commas (es5), print width 100.
-- Keep `CHANGELOG.md` updated under `[Unreleased]` for user-facing changes.
 - Work on a feature branch, never directly on `main`.
+
+## Releases
+
+Releases are automated with release-please (`.github/workflows/publish.yml`):
+
+1. Conventional Commits on `main` drive the version: `fix` → patch, `feat` → minor,
+   `!`/`BREAKING CHANGE` → minor while below 1.0 (`bump-minor-pre-major`).
+2. release-please keeps a release PR with version bump and `CHANGELOG.md` up to date.
+   Do not edit `CHANGELOG.md` or the version by hand.
+3. Merging the release PR tags the release; the same workflow runs all checks and publishes
+   to npm via trusted publishing (OIDC). The workflow file name `publish.yml` is registered
+   on npmjs.com — do not rename it.
+
+With squash merges, only the PR title ends up on `main`, so it must be a Conventional Commit.
 
 ## Roadmap: tooling modernization
 
@@ -71,12 +84,12 @@ Rolldown tree-shake `src/touch.ts` out of the build.
 
 ### 4. CI / GitHub Actions
 
-- [ ] Run tests/lint before `npm publish` in `publish.yml`
-- [ ] Minimal `permissions:` on all workflows
-- [ ] Pin actions to commit SHAs
-- [ ] Update `configure-pages` / `upload-pages-artifact`; add `concurrency` to deploy
-- [ ] Build once per CI run instead of three times
-- [ ] Add `publint` (and `@arethetypeswrong/cli` if types are shipped) to CI
+- [x] Run all checks before `npm publish` in `publish.yml`
+- [x] Minimal `permissions:` on all workflows; `persist-credentials: false` on checkout
+- [x] Pin actions to commit SHAs (latest majors as of 2026-12-20)
+- [x] Update Pages actions; add `concurrency` to all workflows
+- [x] Build once per CI run instead of three times
+- [x] Add `publint` (`pnpm lint:package`) to CI and release (no types shipped, so no attw)
 
 ### 5. Code quality
 
@@ -87,8 +100,8 @@ Rolldown tree-shake `src/touch.ts` out of the build.
 
 ### 6. Automation
 
-- [ ] Dependabot or Renovate (grouped npm + GitHub Actions updates)
-- [ ] Release automation (release-please or changesets) instead of manual CHANGELOG/tags
+- [x] Dependabot: weekly, grouped, 7-day cooldown, npm + GitHub Actions
+- [x] release-please instead of manual CHANGELOG/tags
 
 ### 7. Cleanup
 
