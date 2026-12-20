@@ -9,6 +9,10 @@ updates:
     groups:
       dev-dependencies:
         update-types: [minor, patch]
+    ignore:
+      # Keep @types/node on the Node major pinned in .nvmrc.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
