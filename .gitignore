@@ -4,3 +4,4 @@ dist-demo/
 dist/
 node_modules/
 test-results/
+playwright-report/
