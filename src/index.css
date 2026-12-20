@@ -1,10 +1,16 @@
-@import './reset.css';
+/*
+ * All rules live in cascade layers, so any unlayered CSS of the page beats them, whatever its
+ * specificity. The order below decides between the layers: later layers win.
+ */
+@layer pixel-css.reset, pixel-css.theme, pixel-css.base, pixel-css.components;
+
 @import './font.css';
-@import './theme.css';
-@import './base.css';
-@import './components/button.css';
-@import './components/card.css';
-@import './components/stack.css';
-@import './components/panel.css';
-@import './components/text.css';
-@import './components/form.css';
+@import './reset.css' layer(pixel-css.reset);
+@import './theme.css' layer(pixel-css.theme);
+@import './base.css' layer(pixel-css.base);
+@import './components/button.css' layer(pixel-css.components);
+@import './components/card.css' layer(pixel-css.components);
+@import './components/stack.css' layer(pixel-css.components);
+@import './components/panel.css' layer(pixel-css.components);
+@import './components/text.css' layer(pixel-css.components);
+@import './components/form.css' layer(pixel-css.components);

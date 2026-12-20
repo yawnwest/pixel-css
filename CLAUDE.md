@@ -141,17 +141,18 @@ Done:
 - [x] `engines.node` `>=20` → `>=24` (Node 20 and 22 are out of or near end of life)
 - [x] PR title check in CI (`pr-title.yml`); commitlint stays for local commits
 
-To test first (user), then decide — a comparison page in the demo is planned:
+Decided after testing on a comparison page, done for 0.7.0:
 
-- [ ] Focus ring on `.input`/textarea/select is clipped by `clip-path` (invisible keyboard focus)
-- [ ] Dark mode: no `color-scheme`, native controls stay light; proposal `light-dark()` + `color-scheme`
-- [ ] Contrast below WCAG AA: `.text-warning` 1.77:1, placeholder 1.74:1, `.text-success` 3.18:1,
-      `.btn-neutral` 3.54:1, `.btn` 4.16:1, `.text-destructive` on dark 3.81:1 — show alternatives
-- [ ] Headings are faux-bold (`font-weight: bold`, font has only 400) — compare with normal weight
-- [ ] Touch: does a button stay pressed while scrolling on iOS? Test with `pnpm serve` on an iPhone
-
-Planned for 0.7.0:
-
-- [ ] Cascade layers (`@layer`) so users can override library styles without specificity fights
+- [x] Focus: text fields turn border and drop shadow blue; buttons get a pixel-shaped ring from
+      four hard drop shadows (`--pixel-focus-ring`) instead of a clipped/rectangular outline
+- [x] Dark mode via `light-dark()` + `color-scheme`; `data-theme` works on any element.
+      `build.cssTarget` must stay at browsers with native `light-dark()` — otherwise Lightning CSS
+      polyfills it, resolving colors on `:root` only and breaking nested `data-theme`
+- [x] Contrast: text uses new `--color-*-text` tokens (NES palette where possible), all ≥ 4.5:1 on
+      background and surface in both modes; fills keep the bright NES colors; primary #0058f8,
+      neutral #6e6e6e
+- [x] Headings use the font's only weight (no faux bold)
+- [x] Touch: the pressed state is released once the finger moves more than 10 px (scrolling)
+- [x] Cascade layers: `pixel-css.reset`, `.theme`, `.base`, `.components`
 
 Decided against: grouping the generated release notes via `.github/release.yml`.

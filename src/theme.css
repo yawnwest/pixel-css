@@ -1,15 +1,31 @@
+/*
+ * Design tokens. Colors use light-dark(): the first value is for light mode, the second for
+ * dark mode. Which one applies follows color-scheme — the system setting by default, or
+ * data-theme="light" / data-theme="dark" on any element.
+ * Text colors are separate tokens (*-text) so they reach WCAG AA (4.5:1) on both the background
+ * and the surface, while fills and borders keep the bright NES palette.
+ */
 :root {
+  color-scheme: light dark;
+
   /* Colors */
-  --color-background: #fff; /* page background */
-  --color-surface: #e8e8e8; /* card/panel backgrounds */
-  --color-foreground: #1e1e3a; /* default text */
-  --color-primary: #0078f8; /* main accent, CTAs — NES bright blue */
-  --color-neutral: #888; /* neutral actions */
+  --color-background: light-dark(#fff, #0f0f1e); /* page background */
+  --color-surface: light-dark(#e8e8e8, #1e1e3a); /* card/panel backgrounds */
+  --color-foreground: light-dark(#1e1e3a, #f4f4ff); /* default text */
+  --color-primary: #0058f8; /* main accent, CTAs — NES blue */
+  --color-neutral: #6e6e6e; /* neutral actions */
   --color-success: #00a800; /* success — NES green */
   --color-warning: #f8b800; /* warning — NES yellow */
   --color-destructive: #d82800; /* destructive actions — NES red */
   --color-ring: #60b4fc; /* focus rings — NES light blue */
-  --color-border: #222; /* borders, scrollbars and dividers */
+  --color-border: light-dark(#222, #888); /* borders, scrollbars and dividers */
+
+  /* Text colors (links, .text-*, placeholders) */
+  --color-primary-text: light-dark(#0058f8, #6888fc);
+  --color-success-text: light-dark(#007800, #00a800);
+  --color-warning-text: light-dark(#786000, #f8b800);
+  --color-destructive-text: light-dark(#a81000, #f87858);
+  --color-muted-text: light-dark(#646464, #888); /* placeholders, disabled text */
 
   /* Typography */
   --font-pixel: 'Press Start 2P', monospace;
@@ -32,8 +48,8 @@
   /* Borders */
   --pixel-corner: 3px;
   --pixel-clip: polygon(
-    var(--pixel-corner) 0px,
-    calc(100% - var(--pixel-corner)) 0px,
+    var(--pixel-corner) 0,
+    calc(100% - var(--pixel-corner)) 0,
     calc(100% - var(--pixel-corner)) var(--pixel-corner),
     100% var(--pixel-corner),
     100% calc(100% - var(--pixel-corner)),
@@ -41,10 +57,14 @@
     calc(100% - var(--pixel-corner)) 100%,
     var(--pixel-corner) 100%,
     var(--pixel-corner) calc(100% - var(--pixel-corner)),
-    0px calc(100% - var(--pixel-corner)),
-    0px var(--pixel-corner),
+    0 calc(100% - var(--pixel-corner)),
+    0 var(--pixel-corner),
     var(--pixel-corner) var(--pixel-corner)
   );
+
+  /* Focus ring around pixel shapes: four hard drop shadows follow the clipped corners */
+  --pixel-focus-ring: drop-shadow(3px 0 0 var(--color-ring)) drop-shadow(-3px 0 0 var(--color-ring))
+    drop-shadow(0 3px 0 var(--color-ring)) drop-shadow(0 -3px 0 var(--color-ring));
 
   /* States */
   --opacity-disabled: 0.4;
@@ -55,25 +75,10 @@
   --ease-pixel: steps(4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #0f0f1e;
-    --color-surface: #1e1e3a;
-    --color-foreground: #f4f4ff;
-    --color-border: #888;
-  }
+[data-theme='light'] {
+  color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --color-background: #0f0f1e;
-  --color-surface: #1e1e3a;
-  --color-foreground: #f4f4ff;
-  --color-border: #888;
-}
-
-[data-theme='light'] {
-  --color-background: #fff;
-  --color-surface: #e8e8e8;
-  --color-foreground: #1e1e3a;
-  --color-border: #222;
+  color-scheme: dark;
 }

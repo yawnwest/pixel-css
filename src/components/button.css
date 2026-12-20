@@ -64,8 +64,8 @@
 }
 
 .btn:focus-visible {
-  outline: 3px solid var(--color-ring);
-  outline-offset: 4px;
+  outline: none;
+  filter: var(--pixel-focus-ring);
 }
 
 .btn:disabled {

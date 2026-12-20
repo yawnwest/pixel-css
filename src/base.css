@@ -18,7 +18,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: bold;
+  /* Press Start 2P has only one weight; bold would be synthesized and blur the pixels */
+  font-weight: normal;
   line-height: var(--leading-tight);
 }
 
@@ -62,12 +63,12 @@ pre {
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   text-decoration: underline;
 }
 
 a:hover {
-  color: color-mix(in srgb, var(--color-primary) 70%, black);
+  color: color-mix(in srgb, var(--color-primary-text) 70%, var(--color-foreground));
 }
 
 a:focus-visible {

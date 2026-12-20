@@ -41,25 +41,56 @@ This gives you the CSS reset, component styles, and the pixel-art theme tokens.
 ## Features
 
 - **Design tokens** — semantic color palette, typography scale, spacing, and transitions via CSS custom properties
+- **Accessible colors** — all text colors reach WCAG AA (4.5:1) in light and dark mode
+- **Easy to override** — all styles live in cascade layers, so your own CSS always wins
 - **CSS reset** — minimal cross-browser reset with pixelated image rendering
 - **Typography** — headings, paragraphs, links, and code using Press Start 2P
-- **Dark mode** — automatic via `prefers-color-scheme`, or manual via `data-theme="dark"` / `data-theme="light"`
+- **Dark mode** — automatic via the system setting, or manual via `data-theme="dark"` / `data-theme="light"`, also on single elements
 - **Buttons** — press animation with instant touch feedback on mobile via a small JS module
 - **Size-constrained** — CSS bundle capped at 18 KB (brotli)
 
 ## Dark mode
 
-Dark mode activates automatically based on the user's system preference. You can also control it manually:
+Dark mode activates automatically based on the user's system preference. You can also control it manually,
+for the whole page or for a single element:
 
 ```html
 <html data-theme="dark">
   …
 </html>
 
-<html data-theme="light">
-  …
-</html>
+<section data-theme="light">…</section>
 ```
+
+The library sets `color-scheme`, so native controls such as date pickers and select menus follow the theme too.
+
+## Customizing
+
+All rules live in cascade layers (`pixel-css.reset`, `pixel-css.theme`, `pixel-css.base`, `pixel-css.components`).
+Your own unlayered CSS always wins, whatever its specificity:
+
+```css
+/* overrides .btn without !important or extra selectors */
+button {
+  padding: 0.5rem;
+}
+```
+
+Colors are CSS custom properties. Fills and borders use `--color-primary`, `--color-success`, `--color-warning`,
+`--color-destructive` and `--color-neutral`; text uses the `*-text` variants (`--color-primary-text`, …,
+`--color-muted-text`), which are darker in light mode for readable contrast. To change a color:
+
+```css
+:root {
+  --color-primary: #e40058;
+  --color-primary-text: light-dark(#a8004a, #f878b0);
+}
+```
+
+## Browser support
+
+Current versions of Chrome, Edge, Firefox and Safari: Chrome/Edge 123+, Firefox 120+, Safari 17.5+ (needed for
+`light-dark()`).
 
 ## Content Security Policy
 

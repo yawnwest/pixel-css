@@ -24,6 +24,10 @@ export default defineConfig(({ mode }) => ({
     strictPort: true,
   },
   build: {
+    // Browsers with native light-dark() (mid 2024). With older targets the CSS minifier replaces
+    // light-dark() by a polyfill that resolves colors on :root only, which breaks data-theme on
+    // nested elements.
+    cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5'],
     outDir:
       mode === 'demo'
         ? resolve(import.meta.dirname, 'dist-demo')

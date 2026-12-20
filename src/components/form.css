@@ -22,17 +22,22 @@
 }
 
 .input::placeholder {
-  color: var(--color-neutral);
-  opacity: 0.5;
+  color: var(--color-muted-text);
+  opacity: 1;
 }
 
 .input:focus {
   outline: none;
 }
 
+/* clip-path would cut off an outline: the border and the drop shadow turn blue instead */
 .input:focus-visible {
-  outline: 3px solid var(--color-ring);
-  outline-offset: 4px;
+  border-color: var(--color-ring);
+}
+
+.input-wrap:has(.input:focus-visible),
+.select:has(select:focus-visible) {
+  --input-color: var(--color-ring);
 }
 
 .input:disabled,
