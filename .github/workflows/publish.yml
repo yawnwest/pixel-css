@@ -1,34 +1,21 @@
-# release-please keeps a release PR up to date from Conventional Commits on main.
-# Merging that PR creates the tag and GitHub release; the publish job then ships to npm.
+# Publishing a GitHub release with a tag vX.Y.Z runs all checks and publishes that version to npm.
+# The version comes from the tag; package.json in the repo keeps the placeholder 0.0.0-development.
 # Keep this file name: npm trusted publishing (OIDC) is configured for publish.yml.
-name: Release
+name: Publish
 
 on:
-  push:
-    branches: [main]
+  release:
+    types: [published]
 
 permissions:
   contents: read
 
 concurrency:
-  group: release
+  group: publish
   cancel-in-progress: false
 
 jobs:
-  release-please:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-    outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-    steps:
-      - id: release
-        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
-
   publish:
-    needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -37,7 +24,22 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: Check tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Tag '$TAG' is not of the form vX.Y.Z"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Tag '$TAG' does not point to a commit on main"
+            exit 1
+          fi
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
@@ -64,8 +66,14 @@ jobs:
       - name: Bundle size
         run: pnpm exec size-limit
 
+      - name: Set version from tag
+        run: npm version "$VERSION" --no-git-tag-version
+
       - name: Package lint
         run: pnpm lint:package
 
       - name: Publish
-        run: npm publish --access public --provenance
+        env:
+          # Pre-releases (e.g. v0.7.0-beta.1, marked as pre-release on GitHub) go to the "next" tag.
+          DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+        run: npm publish --access public --provenance --tag "$DIST_TAG"
