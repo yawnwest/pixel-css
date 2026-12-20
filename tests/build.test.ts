@@ -64,6 +64,15 @@ describe('dist/style.css', () => {
     expect(dist).toMatch(/\.input:focus-visible\{border-color:var\(--color-ring\)/)
   })
 
+  it('keeps touch presses out of :active and long presses out of text selection', () => {
+    const hoverOnly = dist.match(/@media \(hover:hover\)\{\.btn:active[^@]*?\}\}/)?.[0] ?? ''
+    expect(hoverOnly).toContain('.btn:active:not(:disabled):after')
+    expect(dist.replace(hoverOnly, '')).not.toContain('.btn:active')
+    expect(dist).toMatch(
+      /\.btn\{[^}]*-webkit-user-select:none;user-select:none;-webkit-touch-callout:none/
+    )
+  })
+
   it('does not synthesize bold headings', () => {
     expect(dist).toMatch(/h1,h2,h3,h4,h5,h6\{font-weight:(normal|400)[;}]/)
   })
