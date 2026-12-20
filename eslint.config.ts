@@ -1,13 +1,12 @@
+import { defineConfig, globalIgnores } from 'eslint/config'
 import tseslint from 'typescript-eslint'
-import eslintConfigPrettier from 'eslint-config-prettier'
+import eslintConfigPrettier from 'eslint-config-prettier/flat'
 
-export default tseslint.config(
+export default defineConfig(
+  globalIgnores(['dist/', 'dist-demo/']),
   {
-    files: ['src/**/*.ts', 'tests/**/*.ts'],
-    extends: [...tseslint.configs.recommended],
+    files: ['**/*.ts'],
+    extends: [tseslint.configs.recommended],
   },
-  eslintConfigPrettier,
-  {
-    ignores: ['dist/**', 'demo/**', 'node_modules/**'],
-  }
+  eslintConfigPrettier
 )

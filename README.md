@@ -45,7 +45,7 @@ This gives you the CSS reset, component styles, and the pixel-art theme tokens.
 - **Typography** — headings, paragraphs, links, and code using Press Start 2P
 - **Dark mode** — automatic via `prefers-color-scheme`, or manual via `data-theme="dark"` / `data-theme="light"`
 - **Buttons** — press animation with instant touch feedback on mobile via a small JS module
-- **Size-constrained** — CSS bundle capped at 25 KB
+- **Size-constrained** — CSS bundle capped at 18 KB (brotli)
 
 ## Dark mode
 
@@ -59,6 +59,15 @@ Dark mode activates automatically based on the user's system preference. You can
 <html data-theme="light">
   …
 </html>
+```
+
+## Content Security Policy
+
+The font and the custom cursors are inlined into `style.css` as `data:` URIs. If your site sends a
+Content Security Policy, allow them:
+
+```
+font-src 'self' data:; img-src 'self' data:
 ```
 
 ## Development
@@ -77,3 +86,7 @@ pnpm size         # Check bundle size
 ## License
 
 MIT © yawn west
+
+The bundled font [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) is © 2012 The
+Press Start 2P Project Authors and licensed under the SIL Open Font License 1.1 (see
+[LICENSE-FONT](LICENSE-FONT)).

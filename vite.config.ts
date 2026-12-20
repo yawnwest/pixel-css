@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite'
-import { resolve } from 'path'
+import { resolve } from 'node:path'
 import type { Plugin } from 'vite'
 
 function injectCssImport(): Plugin {
@@ -7,12 +7,8 @@ function injectCssImport(): Plugin {
     name: 'inject-css-import',
     generateBundle(_options, bundle) {
       for (const [fileName, chunk] of Object.entries(bundle)) {
-        if (chunk.type === 'chunk' && chunk.isEntry) {
-          if (fileName.endsWith('.js')) {
-            chunk.code = `import './style.css';\n` + chunk.code
-          } else if (fileName.endsWith('.cjs')) {
-            chunk.code = `require('./style.css');\n` + chunk.code
-          }
+        if (chunk.type === 'chunk' && chunk.isEntry && fileName.endsWith('.js')) {
+          chunk.code = `import './style.css';\n` + chunk.code
         }
       }
     },
@@ -28,13 +24,16 @@ export default defineConfig(({ mode }) => ({
     strictPort: true,
   },
   build: {
-    outDir: mode === 'demo' ? resolve(__dirname, 'dist-demo') : resolve(__dirname, 'dist'),
+    outDir:
+      mode === 'demo'
+        ? resolve(import.meta.dirname, 'dist-demo')
+        : resolve(import.meta.dirname, 'dist'),
     emptyOutDir: true,
     ...(mode !== 'demo' && {
       lib: {
-        entry: resolve(__dirname, 'src/index.ts'),
-        fileName: (format) => `index.${format === 'es' ? 'js' : 'cjs'}`,
-        formats: ['es', 'cjs'],
+        entry: resolve(import.meta.dirname, 'src/index.ts'),
+        fileName: 'index',
+        formats: ['es'],
       },
       sourcemap: true,
       cssCodeSplit: false,

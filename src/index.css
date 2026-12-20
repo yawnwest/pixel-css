@@ -1,6 +1,5 @@
 @import './reset.css';
-@import '@fontsource/press-start-2p/latin.css';
-
+@import './font.css';
 @import './theme.css';
 @import './base.css';
 @import './components/button.css';

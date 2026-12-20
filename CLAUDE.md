@@ -1,0 +1,120 @@
+# CLAUDE.md
+
+Guidance for Claude Code and contributors working in this repository.
+
+## Project
+
+`@yawnwest/pixel-css` — a framework-agnostic CSS library with a pixel-art aesthetic, published to npm.
+
+- `src/index.css` — entry stylesheet; imports reset, theme tokens, base styles and components
+- `src/theme.css` — design tokens (colors, typography, spacing, pixel corners, motion), incl. dark mode
+- `src/components/*.css` — components (button, card, panel, stack, text, form)
+- `src/touch.ts` — small JS module for instant `:active` feedback on iOS (`.btn-pressing`)
+- `src/index.ts` — JS entry: imports the CSS and the touch module
+- `src/cursors/` — custom cursors (`.aseprite` sources + exported `.png`)
+- `demo/` — demo site, deployed to GitHub Pages (`vite --mode demo`)
+- `tests/` — Vitest tests (currently string checks against source and `dist/style.css`)
+
+Build output (`dist/`, ESM only): `index.js`, `style.css`. The font (Press Start 2P via
+`@fontsource`, woff2 only, declared in `src/font.css`) and cursor PNGs are inlined into `style.css` as data URIs.
+
+## Commands
+
+```bash
+pnpm dev            # demo dev server on :5173
+pnpm build          # library build -> dist/
+pnpm test           # builds, then runs vitest
+pnpm lint           # eslint + stylelint (lint:ts, lint:css)
+pnpm lint:package   # publint
+pnpm typecheck      # tsc (TS 7)
+pnpm format:check   # prettier
+pnpm size           # size-limit (brotli: index.js 1 kB, style.css 18 kB)
+```
+
+## Conventions
+
+- Package manager: pnpm. Node version is pinned in `.nvmrc` (24, LTS); keep `@types/node` on
+  the same major.
+- TypeScript runs side by side: `typescript` is aliased to `@typescript/typescript6` (TS 6 API
+  for typescript-eslint, which does not support TS 7 yet), `@typescript/native` is TS 7 and
+  provides `tsc`. Drop the alias once typescript-eslint supports TS 7.
+- size-limit uses `@size-limit/file` (brotli size of the shipped files). The bundling presets
+  use Rolldown, which can no longer bundle CSS.
+- Conventional Commits, enforced by commitlint via husky; lint-staged runs eslint/prettier on commit.
+- Prettier: no semicolons, single quotes, trailing commas (es5), print width 100.
+- Work on a feature branch, never directly on `main`.
+
+## Releases
+
+Releases are automated with release-please (`.github/workflows/publish.yml`):
+
+1. Conventional Commits on `main` drive the version: `fix` → patch, `feat` → minor,
+   `!`/`BREAKING CHANGE` → minor while below 1.0 (`bump-minor-pre-major`).
+2. release-please keeps a release PR with version bump and `CHANGELOG.md` up to date.
+   Do not edit `CHANGELOG.md` or the version by hand.
+3. Merging the release PR tags the release; the same workflow runs all checks and publishes
+   to npm via trusted publishing (OIDC). The workflow file name `publish.yml` is registered
+   on npmjs.com — do not rename it.
+
+The repo only allows squash merges, so only the squash commit message ends up on `main`. Use
+a Conventional Commit as its subject. If a PR bundles several user-facing changes, list each as
+its own Conventional Commit line at the end of the squash message body (release-please reads
+them), including any `BREAKING CHANGE:` footer.
+
+## Roadmap: tooling modernization
+
+Status from the review on 2026-12-20. Check items off as they land.
+
+### 1. Package correctness (critical)
+
+- [x] Guard `src/touch.ts` against SSR (`typeof document !== 'undefined'`)
+- [x] Drop the CJS build — package is ESM only
+- [x] Add `pnpm typecheck` (`tsc`, `noEmit`) to CI; covers `src`, `demo`, `tests`, configs
+- [x] Add `engines`, `main`, `./package.json` export and a `git+https://…git` repository URL
+
+Do not add a `sideEffects` field: every module here has side effects, and a whitelist made
+Rolldown tree-shake `src/touch.ts` out of the build.
+
+### 2. Dependencies
+
+- [x] Minor/patch updates (vite, eslint, prettier, typescript-eslint, fontsource, …)
+- [x] Major updates: TypeScript 7, Vitest 5, commitlint 21, lint-staged 17, size-limit 14
+- [x] Pin Node 24 via `.nvmrc` (CI reads it); `@types/node` stays on 24 to match
+
+### 3. Bundle size
+
+- [x] Inline only woff2 via own `src/font.css` — `style.css` 22.7 → 16.5 kB, budget lowered to 18 kB
+- [x] Document CSP requirements (`font-src data:`, `img-src data:`) in README
+- [x] Add OFL license notice for Press Start 2P (`LICENSE-FONT`, shipped in the npm package)
+
+### 4. CI / GitHub Actions
+
+- [x] Run all checks before `npm publish` in `publish.yml`
+- [x] Minimal `permissions:` on all workflows; `persist-credentials: false` on checkout
+- [x] Pin actions to commit SHAs (latest majors as of 2026-12-20)
+- [x] Update Pages actions; add `concurrency` to all workflows
+- [x] Build once per CI run instead of three times
+- [x] Add `publint` (`pnpm lint:package`) to CI and release (no types shipped, so no attw)
+
+### 5. Code quality
+
+- [x] Add Stylelint (`stylelint-config-standard`, `pnpm lint:css`) — autofix left `dist/style.css` byte-identical
+- [ ] Visual regression tests with Playwright against the demo — **separate branch**; baselines must be generated on Linux (Docker/CI)
+- [x] Migrate to `defineConfig` from `eslint/config`; lint all `*.ts` incl. configs
+- [x] Use `import.meta.dirname` instead of `__dirname`
+
+### 6. Automation
+
+- [x] Dependabot: weekly, grouped, 7-day cooldown, npm + GitHub Actions
+- [x] release-please instead of manual CHANGELOG/tags
+
+### 7. Cleanup
+
+- [x] Remove redundant `.npmignore` (covered by `files`)
+- [x] Remove Tailwind/Svelte leftovers in `.vscode/`, `pnpm-workspace.yaml`, `.prettierignore`
+
+### Optional
+
+- [x] Evaluated Biome 2.6 (2026-12-20): not adopted. Lint+format ~0.2 s vs ~1.6 s, which does
+      not matter at this size; its formatter would rewrite ~200 lines (mostly demo HTML and CSS),
+      and its CSS linting is narrower than Stylelint. Revisit if the project grows.

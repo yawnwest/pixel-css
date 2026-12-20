@@ -1,5 +1,6 @@
 .panel {
   --panel-toggle-offset: calc(var(--spacing) * 12);
+
   position: relative;
   border: 5px solid var(--color-border);
   background-color: var(--color-surface);
@@ -42,9 +43,11 @@
 .panel-toggle-open {
   display: none;
 }
+
 .panel-footer[open] .panel-toggle-close {
   display: none;
 }
+
 .panel-footer[open] .panel-toggle-open {
   display: inline;
 }

@@ -22,6 +22,9 @@ function onTouchEnd(e: TouchEvent) {
   }
 }
 
-document.addEventListener('touchstart', onTouchStart, { passive: true })
-document.addEventListener('touchend', onTouchEnd, { passive: true })
-document.addEventListener('touchcancel', onTouchEnd, { passive: true })
+// Guard for SSR (Next, Nuxt, SvelteKit, Astro, …), where `document` does not exist.
+if (typeof document !== 'undefined') {
+  document.addEventListener('touchstart', onTouchStart, { passive: true })
+  document.addEventListener('touchend', onTouchEnd, { passive: true })
+  document.addEventListener('touchcancel', onTouchEnd, { passive: true })
+}
