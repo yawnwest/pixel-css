@@ -152,7 +152,9 @@ Decided after testing on a comparison page, done for 0.7.0:
       background and surface in both modes; fills keep the bright NES colors; primary #0058f8,
       neutral #6e6e6e
 - [x] Headings use the font's only weight (no faux bold)
-- [x] Touch: the pressed state is released once the finger moves more than 10 px (scrolling)
+- [x] Touch: the pressed state is released once the finger moves more than 10 px (scrolling);
+      `:active` only counts with `@media (hover: hover)`, as iOS keeps it during a scroll; buttons
+      are not selectable (`user-select`, `-webkit-touch-callout`), so a long press still clicks
 - [x] Cascade layers: `pixel-css.reset`, `.theme`, `.base`, `.components`
 
 Decided against: grouping the generated release notes via `.github/release.yml`.
