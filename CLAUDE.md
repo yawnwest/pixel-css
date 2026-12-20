@@ -52,13 +52,9 @@ A release is a GitHub release. There is no `CHANGELOG.md`: the release notes on
 https://github.com/yawnwest/pixel-css/releases are the changelog (older entries were moved
 there on 2026-12-20).
 
-1. GitHub → Releases → "Draft a new release"; create a new tag `vX.Y.Z` on `main`.
-   Below 1.0: breaking change → minor, everything else → patch.
-2. "Generate release notes" lists the merged PRs since the last release. Edit them into a
-   readable summary; call out breaking changes at the top.
-3. "Publish release". `.github/workflows/publish.yml` then checks that the tag is `vX.Y.Z` on
-   `main`, runs all checks, sets the version from the tag and publishes to npm with provenance
-   via trusted publishing (OIDC). A release marked "pre-release" goes to the `next` dist-tag.
+The steps are in the README ("Releasing"). In short: draft a GitHub release with a new tag
+`vX.Y.Z` on `main`, generate and edit the notes, publish; `.github/workflows/publish.yml` does
+the rest via npm trusted publishing (OIDC).
 
 `package.json` keeps the placeholder version `0.0.0-development`; do not bump it by hand.
 The workflow file name `publish.yml` is registered on npmjs.com — do not rename it.

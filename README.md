@@ -74,14 +74,35 @@ font-src 'self' data:; img-src 'self' data:
 
 ```bash
 pnpm install
-pnpm dev          # Start demo at http://localhost:5173
+pnpm dev          # Start demo at http://localhost:5173/pixel-css/
 pnpm serve        # Start demo accessible on the local network (for mobile testing)
 pnpm build        # Build the library
 pnpm test         # Run unit tests
-pnpm lint         # Lint
+pnpm typecheck    # Type-check
+pnpm lint         # Lint (ESLint + Stylelint)
 pnpm format       # Format
 pnpm size         # Check bundle size
 ```
+
+## Releasing
+
+Releases are published from GitHub releases:
+
+1. On GitHub, go to **Releases → Draft a new release**.
+2. Create a new tag `vX.Y.Z` on `main`. Below 1.0, a breaking change bumps the minor version
+   (`v0.7.0`); everything else bumps the patch version (`v0.6.1`).
+3. Click **Generate release notes**, then edit them into a short summary. Put breaking changes
+   first.
+4. Click **Publish release**.
+
+The [publish workflow](.github/workflows/publish.yml) then checks that the tag is `vX.Y.Z` on
+`main`, runs all checks, takes the version from the tag and publishes to npm with provenance.
+If the tag is wrong, it stops before publishing; delete the release and tag and create them
+again. A release marked as **pre-release** (e.g. `v0.7.0-beta.1`) is published under the npm
+tag `next` instead of `latest`.
+
+`package.json` keeps the placeholder version `0.0.0-development` on purpose: the real version
+only exists in the tag, so it never needs to be bumped by hand.
 
 ## Changelog
 
