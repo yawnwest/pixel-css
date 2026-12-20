@@ -34,10 +34,11 @@ pnpm size           # size-limit (brotli: index.js 1 kB, style.css 18 kB)
 ## Conventions
 
 - Package manager: pnpm. Node version is pinned in `.nvmrc` (24, LTS); keep `@types/node` on
-  the same major.
+  the same major (Dependabot ignores its major updates; bump it together with `.nvmrc`).
 - TypeScript runs side by side: `typescript` is aliased to `@typescript/typescript6` (TS 6 API
   for typescript-eslint, which does not support TS 7 yet), `@typescript/native` is TS 7 and
   provides `tsc`. Drop the alias once typescript-eslint supports TS 7.
+  Dependabot does not see npm aliases: update both by hand.
 - size-limit uses `@size-limit/file` (brotli size of the shipped files). The bundling presets
   use Rolldown, which can no longer bundle CSS.
 - Conventional Commits, enforced by commitlint via husky; lint-staged runs eslint/prettier on commit.
