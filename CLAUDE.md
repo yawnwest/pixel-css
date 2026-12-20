@@ -28,7 +28,7 @@ pnpm lint           # eslint + stylelint (lint:ts, lint:css)
 pnpm lint:package   # publint
 pnpm typecheck      # tsc (TS 7)
 pnpm format:check   # prettier
-pnpm size           # size-limit (25 kB brotli budget per file)
+pnpm size           # size-limit (brotli: index.js 1 kB, style.css 18 kB)
 ```
 
 ## Conventions
@@ -112,4 +112,6 @@ Rolldown tree-shake `src/touch.ts` out of the build.
 
 ### Optional
 
-- [ ] Evaluate Biome or oxlint/oxfmt as a replacement for ESLint + Prettier
+- [x] Evaluated Biome 2.6 (2026-12-20): not adopted. Lint+format ~0.2 s vs ~1.6 s, which does
+      not matter at this size; its formatter would rewrite ~200 lines (mostly demo HTML and CSS),
+      and its CSS linting is narrower than Stylelint. Revisit if the project grows.

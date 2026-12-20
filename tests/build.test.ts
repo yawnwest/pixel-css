@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { existsSync, readFileSync } from 'fs'
-import { resolve } from 'path'
+import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 const dist = readFileSync(resolve(import.meta.dirname, '../dist/style.css'), 'utf-8')
 

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { readFileSync } from 'fs'
-import { resolve } from 'path'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 const css = readFileSync(resolve(import.meta.dirname, '../src/index.css'), 'utf-8')
 const theme = readFileSync(resolve(import.meta.dirname, '../src/theme.css'), 'utf-8')
