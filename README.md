@@ -62,7 +62,9 @@ for the whole page or for a single element:
 <section data-theme="light">…</section>
 ```
 
-The library sets `color-scheme`, so native controls such as date pickers and select menus follow the theme too.
+An element with `data-theme` gets the theme's background and text color, so it reads well on its
+own. The library sets `color-scheme`, so native controls such as date pickers and select menus
+follow the theme too.
 
 ## Customizing
 

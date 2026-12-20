@@ -1,7 +1,13 @@
-body {
-  font-family: var(--font-pixel);
+/* A data-theme element sets its own text and background: `color` is inherited as a resolved
+   value, so without this its text would keep the outer theme's color. */
+body,
+[data-theme] {
   background-color: var(--color-background);
   color: var(--color-foreground);
+}
+
+body {
+  font-family: var(--font-pixel);
   -webkit-font-smoothing: none;
   -moz-osx-font-smoothing: auto;
   overflow-wrap: break-word;

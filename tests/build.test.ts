@@ -52,6 +52,12 @@ describe('dist/style.css', () => {
     ])
   })
 
+  it('gives data-theme elements their own text and background color', () => {
+    expect(dist).toContain(
+      'body,[data-theme]{background-color:var(--color-background);color:var(--color-foreground)}'
+    )
+  })
+
   it('keeps light-dark() native so data-theme works on nested elements', () => {
     expect(dist).toContain('color-scheme:light dark')
     expect(dist).toContain('[data-theme=dark]{color-scheme:dark}')
