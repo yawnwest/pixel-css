@@ -31,7 +31,13 @@ pnpm size           # size-limit (25 kB brotli budget per file)
 
 ## Conventions
 
-- Package manager: pnpm. Node 24 in CI.
+- Package manager: pnpm. Node version is pinned in `.nvmrc` (24, LTS); keep `@types/node` on
+  the same major.
+- TypeScript runs side by side: `typescript` is aliased to `@typescript/typescript6` (TS 6 API
+  for typescript-eslint, which does not support TS 7 yet), `@typescript/native` is TS 7 and
+  provides `tsc`. Drop the alias once typescript-eslint supports TS 7.
+- size-limit uses `@size-limit/file` (brotli size of the shipped files). The bundling presets
+  use Rolldown, which can no longer bundle CSS.
 - Conventional Commits, enforced by commitlint via husky; lint-staged runs eslint/prettier on commit.
 - Prettier: no semicolons, single quotes, trailing commas (es5), print width 100.
 - Keep `CHANGELOG.md` updated under `[Unreleased]` for user-facing changes.
@@ -53,8 +59,9 @@ Rolldown tree-shake `src/touch.ts` out of the build.
 
 ### 2. Dependencies
 
-- [ ] Minor/patch updates (vite, eslint, prettier, typescript-eslint, fontsource, …)
-- [ ] Major updates: TypeScript 7, commitlint 21, lint-staged 17, size-limit 14, @types/node 26
+- [x] Minor/patch updates (vite, eslint, prettier, typescript-eslint, fontsource, …)
+- [x] Major updates: TypeScript 7, Vitest 5, commitlint 21, lint-staged 17, size-limit 14
+- [x] Pin Node 24 via `.nvmrc` (CI reads it); `@types/node` stays on 24 to match
 
 ### 3. Bundle size
 
