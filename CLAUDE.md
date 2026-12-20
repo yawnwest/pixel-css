@@ -48,20 +48,26 @@ pnpm size           # size-limit (brotli: index.js 1 kB, style.css 18 kB)
 
 ## Releases
 
-Releases are automated with release-please (`.github/workflows/publish.yml`):
+A release is a GitHub release. There is no `CHANGELOG.md`: the release notes on
+https://github.com/yawnwest/pixel-css/releases are the changelog (older entries were moved
+there on 2026-12-20).
 
-1. Conventional Commits on `main` drive the version: `fix` → patch, `feat` → minor,
-   `!`/`BREAKING CHANGE` → minor while below 1.0 (`bump-minor-pre-major`).
-2. release-please keeps a release PR with version bump and `CHANGELOG.md` up to date.
-   Do not edit `CHANGELOG.md` or the version by hand.
-3. Merging the release PR tags the release; the same workflow runs all checks and publishes
-   to npm via trusted publishing (OIDC). The workflow file name `publish.yml` is registered
-   on npmjs.com — do not rename it.
+1. GitHub → Releases → "Draft a new release"; create a new tag `vX.Y.Z` on `main`.
+   Below 1.0: breaking change → minor, everything else → patch.
+2. "Generate release notes" lists the merged PRs since the last release. Edit them into a
+   readable summary; call out breaking changes at the top.
+3. "Publish release". `.github/workflows/publish.yml` then checks that the tag is `vX.Y.Z` on
+   `main`, runs all checks, sets the version from the tag and publishes to npm with provenance
+   via trusted publishing (OIDC). A release marked "pre-release" goes to the `next` dist-tag.
 
-The repo only allows squash merges, so only the squash commit message ends up on `main`. Use
-a Conventional Commit as its subject. If a PR bundles several user-facing changes, list each as
-its own Conventional Commit line at the end of the squash message body (release-please reads
-them), including any `BREAKING CHANGE:` footer.
+`package.json` keeps the placeholder version `0.0.0-development`; do not bump it by hand.
+The workflow file name `publish.yml` is registered on npmjs.com — do not rename it.
+
+The repo only allows squash merges, so the PR title becomes the commit on `main` and shows up
+in the generated release notes. Use a Conventional Commit as the PR title.
+
+release-please was tried for 0.6.0 and dropped (2026-12-20): too many moving parts for a
+one-person project (bot PRs, a token so CI runs on them, its own file formats).
 
 ## Roadmap: tooling modernization
 
@@ -108,7 +114,7 @@ Rolldown tree-shake `src/touch.ts` out of the build.
 ### 6. Automation
 
 - [x] Dependabot: weekly, grouped, 7-day cooldown, npm + GitHub Actions
-- [x] release-please instead of manual CHANGELOG/tags
+- [x] Publish from GitHub releases (version from tag, release notes replace `CHANGELOG.md`)
 
 ### 7. Cleanup
 

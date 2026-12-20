@@ -83,6 +83,10 @@ pnpm format       # Format
 pnpm size         # Check bundle size
 ```
 
+## Changelog
+
+See [GitHub Releases](https://github.com/yawnwest/pixel-css/releases).
+
 ## License
 
 MIT © yawn west

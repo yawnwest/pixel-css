@@ -1,6 +1,6 @@
 {
   "name": "@yawnwest/pixel-css",
-  "version": "0.6.0",
+  "version": "0.0.0-development",
   "description": "A framework-agnostic CSS library with a pixel-art aesthetic.",
   "repository": {
     "type": "git",
