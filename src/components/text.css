@@ -1,19 +1,19 @@
 .text-primary {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .text-success {
-  color: var(--color-success);
+  color: var(--color-success-text);
 }
 
 .text-warning {
-  color: var(--color-warning);
+  color: var(--color-warning-text);
 }
 
 .text-destructive {
-  color: var(--color-destructive);
+  color: var(--color-destructive-text);
 }
 
 .text-disabled {
-  color: var(--color-neutral);
+  color: var(--color-muted-text);
 }

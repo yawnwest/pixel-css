@@ -42,6 +42,41 @@ describe('dist/style.css', () => {
     expect(dist).toContain('image-rendering')
   })
 
+  it('puts all rules into ordered cascade layers', () => {
+    const layers = [...dist.matchAll(/@layer ([\w.-]+)\{/g)].map((m) => m[1])
+    expect(layers).toEqual([
+      'pixel-css.reset',
+      'pixel-css.theme',
+      'pixel-css.base',
+      'pixel-css.components',
+    ])
+  })
+
+  it('keeps light-dark() native so data-theme works on nested elements', () => {
+    expect(dist).toContain('color-scheme:light dark')
+    expect(dist).toContain('[data-theme=dark]{color-scheme:dark}')
+    expect(dist).toContain('light-dark(')
+    expect(dist).not.toContain('--lightningcss-')
+  })
+
+  it('draws focus rings that are not clipped by clip-path', () => {
+    expect(dist).toContain('.btn:focus-visible{filter:var(--pixel-focus-ring)')
+    expect(dist).toMatch(/\.input:focus-visible\{border-color:var\(--color-ring\)/)
+  })
+
+  it('keeps touch presses out of :active and long presses out of text selection', () => {
+    const hoverOnly = dist.match(/@media \(hover:hover\)\{\.btn:active[^@]*?\}\}/)?.[0] ?? ''
+    expect(hoverOnly).toContain('.btn:active:not(:disabled):after')
+    expect(dist.replace(hoverOnly, '')).not.toContain('.btn:active')
+    expect(dist).toMatch(
+      /\.btn\{[^}]*-webkit-user-select:none;user-select:none;-webkit-touch-callout:none/
+    )
+  })
+
+  it('does not synthesize bold headings', () => {
+    expect(dist).toMatch(/h1,h2,h3,h4,h5,h6\{font-weight:(normal|400)[;}]/)
+  })
+
   it('contains reduced motion media query', () => {
     expect(dist).toContain('prefers-reduced-motion')
   })

@@ -11,6 +11,13 @@
   color: #fff;
   line-height: var(--leading-tight);
   transition: translate var(--duration-base) var(--ease-pixel);
+
+  /* Long press on touch screens: no text selection and no context menu, so the tap still
+     counts as a click. Safari only knows the prefixed user-select. */
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .btn-neutral {
@@ -53,19 +60,29 @@
   transition: none;
 }
 
-.btn:active:not(:disabled),
+/* Pressed state. On touch screens only .btn-pressing (src/touch.ts) counts: iOS keeps :active
+   while a touch turns into a scroll, so the button would stay pressed while scrolling. */
 .btn-pressing {
   translate: var(--btn-shadow-offset) var(--btn-shadow-offset);
 }
 
-.btn:active:not(:disabled)::after,
 .btn-pressing::after {
   translate: 0 0;
 }
 
+@media (hover: hover) {
+  .btn:active:not(:disabled) {
+    translate: var(--btn-shadow-offset) var(--btn-shadow-offset);
+  }
+
+  .btn:active:not(:disabled)::after {
+    translate: 0 0;
+  }
+}
+
 .btn:focus-visible {
-  outline: 3px solid var(--color-ring);
-  outline-offset: 4px;
+  outline: none;
+  filter: var(--pixel-focus-ring);
 }
 
 .btn:disabled {

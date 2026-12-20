@@ -19,6 +19,14 @@ describe('tokens source', () => {
     expect(theme).toContain('--color-border')
   })
 
+  it('defines text color tokens', () => {
+    expect(theme).toContain('--color-primary-text')
+    expect(theme).toContain('--color-success-text')
+    expect(theme).toContain('--color-warning-text')
+    expect(theme).toContain('--color-destructive-text')
+    expect(theme).toContain('--color-muted-text')
+  })
+
   it('defines font tokens', () => {
     expect(theme).toContain('--font-pixel')
     expect(theme).toContain('--font-code')
