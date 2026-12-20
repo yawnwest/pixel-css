@@ -15,7 +15,7 @@ Guidance for Claude Code and contributors working in this repository.
 - `demo/` — demo site, deployed to GitHub Pages (`vite --mode demo`)
 - `tests/` — Vitest tests (currently string checks against source and `dist/style.css`)
 
-Build output (`dist/`): `index.js`, `index.cjs`, `style.css`. The font (Press Start 2P via
+Build output (`dist/`, ESM only): `index.js`, `style.css`. The font (Press Start 2P via
 `@fontsource`) and cursor PNGs are inlined into `style.css` as data URIs.
 
 ## Commands
@@ -43,10 +43,13 @@ Status from the review on 2026-12-20. Check items off as they land.
 
 ### 1. Package correctness (critical)
 
-- [ ] Guard `src/touch.ts` against SSR (`typeof document !== 'undefined'`)
-- [ ] Fix or drop the CJS build (`require('./style.css')` throws in plain Node)
-- [ ] Add a real type check (`tsc --noEmit`) to scripts and CI; include `demo/`; drop dead `declaration*` options
-- [ ] Add `sideEffects`, `engines`, and a `git+https://…git` repository URL to `package.json`
+- [x] Guard `src/touch.ts` against SSR (`typeof document !== 'undefined'`)
+- [x] Drop the CJS build — package is ESM only
+- [x] Add `pnpm typecheck` (`tsc`, `noEmit`) to CI; covers `src`, `demo`, `tests`, configs
+- [x] Add `engines`, `main`, `./package.json` export and a `git+https://…git` repository URL
+
+Do not add a `sideEffects` field: every module here has side effects, and a whitelist made
+Rolldown tree-shake `src/touch.ts` out of the build.
 
 ### 2. Dependencies
 

@@ -4,15 +4,14 @@
   "description": "A framework-agnostic CSS library with a pixel-art aesthetic.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yawnwest/pixel-css"
+    "url": "git+https://github.com/yawnwest/pixel-css.git"
   },
   "type": "module",
+  "main": "./dist/index.js",
   "exports": {
-    ".": {
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
-    },
-    "./style.css": "./dist/style.css"
+    ".": "./dist/index.js",
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
@@ -29,6 +28,7 @@
     "test:ci": "pnpm build && vitest run",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "typecheck": "tsc",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
@@ -40,6 +40,9 @@
   ],
   "author": "Yawn West",
   "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "packageManager": "pnpm@10.32.1",
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",

@@ -1,8 +1,24 @@
 import { describe, it, expect } from 'vitest'
-import { readFileSync } from 'fs'
+import { existsSync, readFileSync } from 'fs'
 import { resolve } from 'path'
 
 const dist = readFileSync(resolve(__dirname, '../dist/style.css'), 'utf-8')
+
+describe('dist/index.js', () => {
+  const entry = readFileSync(resolve(__dirname, '../dist/index.js'), 'utf-8')
+
+  it('imports the stylesheet', () => {
+    expect(entry.startsWith(`import './style.css';`)).toBe(true)
+  })
+
+  it('guards touch listeners for SSR', () => {
+    expect(entry).toContain('typeof document')
+  })
+
+  it('ships ESM only', () => {
+    expect(existsSync(resolve(__dirname, '../dist/index.cjs'))).toBe(false)
+  })
+})
 
 describe('dist/style.css', () => {
   it('contains color tokens', () => {

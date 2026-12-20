@@ -7,12 +7,8 @@ function injectCssImport(): Plugin {
     name: 'inject-css-import',
     generateBundle(_options, bundle) {
       for (const [fileName, chunk] of Object.entries(bundle)) {
-        if (chunk.type === 'chunk' && chunk.isEntry) {
-          if (fileName.endsWith('.js')) {
-            chunk.code = `import './style.css';\n` + chunk.code
-          } else if (fileName.endsWith('.cjs')) {
-            chunk.code = `require('./style.css');\n` + chunk.code
-          }
+        if (chunk.type === 'chunk' && chunk.isEntry && fileName.endsWith('.js')) {
+          chunk.code = `import './style.css';\n` + chunk.code
         }
       }
     },
@@ -33,8 +29,8 @@ export default defineConfig(({ mode }) => ({
     ...(mode !== 'demo' && {
       lib: {
         entry: resolve(__dirname, 'src/index.ts'),
-        fileName: (format) => `index.${format === 'es' ? 'js' : 'cjs'}`,
-        formats: ['es', 'cjs'],
+        fileName: 'index',
+        formats: ['es'],
       },
       sourcemap: true,
       cssCodeSplit: false,

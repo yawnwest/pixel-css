@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Removed
+
+- CommonJS build (`dist/index.cjs`); the package is now ESM only
+
+### Fixed
+
+- Importing the JS entry no longer throws during server-side rendering
+
 ## [0.5.0] - 2026-03-30
 
 ### Removed

@@ -3,11 +3,11 @@ import eslintConfigPrettier from 'eslint-config-prettier'
 
 export default tseslint.config(
   {
-    files: ['src/**/*.ts', 'tests/**/*.ts'],
+    files: ['src/**/*.ts', 'tests/**/*.ts', 'demo/**/*.ts'],
     extends: [...tseslint.configs.recommended],
   },
   eslintConfigPrettier,
   {
-    ignores: ['dist/**', 'demo/**', 'node_modules/**'],
+    ignores: ['dist/**', 'dist-demo/**', 'node_modules/**'],
   }
 )
