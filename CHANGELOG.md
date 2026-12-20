@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.6.0](https://github.com/yawnwest/pixel-css/compare/v0.5.0...v0.6.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* dist/index.cjs is no longer published; the package is ESM only.
+
+### Bug Fixes
+
+* **deps:** drop stale esbuild 0.27.4 from the lockfile ([#16](https://github.com/yawnwest/pixel-css/issues/16)) ([bd2d801](https://github.com/yawnwest/pixel-css/commit/bd2d80135c443ed6324c6b733afd04bccdff777f))
+* importing the JS entry no longer throws during server-side rendering ([11d93d7](https://github.com/yawnwest/pixel-css/commit/11d93d7b11e6029d3326decacdbdf71c7b70fa22))
+* modernize build, tooling and CI ([#13](https://github.com/yawnwest/pixel-css/issues/13)) ([11d93d7](https://github.com/yawnwest/pixel-css/commit/11d93d7b11e6029d3326decacdbdf71c7b70fa22))
+
+
+### Performance Improvements
+
+* inline the font as woff2 only; style.css shrinks from 22.7 kB to 16.5 kB (brotli) ([11d93d7](https://github.com/yawnwest/pixel-css/commit/11d93d7b11e6029d3326decacdbdf71c7b70fa22))
+
 ## [0.5.0] - 2026-03-30
 
 ### Removed
