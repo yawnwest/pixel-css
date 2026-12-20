@@ -13,7 +13,8 @@ Guidance for Claude Code and contributors working in this repository.
 - `src/index.ts` — JS entry: imports the CSS and the touch module
 - `src/cursors/` — custom cursors (`.aseprite` sources + exported `.png`)
 - `demo/` — demo site, deployed to GitHub Pages (`vite --mode demo`)
-- `tests/` — Vitest tests (currently string checks against source and `dist/style.css`)
+- `tests/` — Vitest tests (string checks against source and `dist/style.css`)
+- `tests/visual/` — Playwright screenshot tests against the built demo (Chromium + WebKit)
 
 Build output (`dist/`, ESM only): `index.js`, `style.css`. The font (Press Start 2P via
 `@fontsource`, woff2 only, declared in `src/font.css`) and cursor PNGs are inlined into `style.css` as data URIs.
@@ -29,6 +30,8 @@ pnpm lint:package   # publint
 pnpm typecheck      # tsc (TS 7)
 pnpm format:check   # prettier
 pnpm size           # size-limit (brotli: index.js 1 kB, style.css 18 kB)
+pnpm test:visual    # screenshot tests in a Linux container (Apple `container`)
+pnpm test:visual:update  # write new baselines after an intended visual change
 ```
 
 ## Conventions
@@ -51,6 +54,15 @@ pnpm size           # size-limit (brotli: index.js 1 kB, style.css 18 kB)
   eslint/stylelint/prettier on commit.
 - Prettier: no semicolons, single quotes, trailing commas (es5), print width 100.
 - Work on a feature branch, never directly on `main`.
+
+## Visual tests
+
+Screenshots differ between operating systems, so baselines are never made on macOS directly.
+`scripts/visual.sh` runs Playwright in the official image `mcr.microsoft.com/playwright:v<version>-noble`
+on linux/amd64 via Apple `container` (needs `container system start` once per boot); the CI job
+`visual` uses the same image, its tag read from the lockfile. When a Playwright update or an intended
+style change breaks the job, run `pnpm test:visual:update` on that branch, look at the changed PNGs
+and commit them. On failure CI uploads the report (`playwright-report`) as an artifact.
 
 ## Releases
 
@@ -110,7 +122,8 @@ Rolldown tree-shake `src/touch.ts` out of the build.
 ### 5. Code quality
 
 - [x] Add Stylelint (`stylelint-config-standard`, `pnpm lint:css`) — autofix left `dist/style.css` byte-identical
-- [ ] Visual regression tests with Playwright against the demo — **separate branch**; baselines must be generated on Linux (Docker/CI)
+- [x] Visual regression tests with Playwright against the demo (Chromium + WebKit, light and dark,
+      focus/hover/pressed states)
 - [x] Migrate to `defineConfig` from `eslint/config`; lint all `*.ts` incl. configs
 - [x] Use `import.meta.dirname` instead of `__dirname`
 
