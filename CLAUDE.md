@@ -24,7 +24,9 @@ Build output (`dist/`, ESM only): `index.js`, `style.css`. The font (Press Start
 pnpm dev            # demo dev server on :5173
 pnpm build          # library build -> dist/
 pnpm test           # builds, then runs vitest
-pnpm lint           # eslint
+pnpm lint           # eslint + stylelint (lint:ts, lint:css)
+pnpm lint:package   # publint
+pnpm typecheck      # tsc (TS 7)
 pnpm format:check   # prettier
 pnpm size           # size-limit (25 kB brotli budget per file)
 ```
@@ -93,9 +95,9 @@ Rolldown tree-shake `src/touch.ts` out of the build.
 
 ### 5. Code quality
 
-- [ ] Add Stylelint (`stylelint-config-standard`) for `src/**/*.css`
-- [ ] Visual regression tests with Playwright against the demo
-- [ ] Migrate `tseslint.config()` to `defineConfig` from `eslint/config`
+- [x] Add Stylelint (`stylelint-config-standard`, `pnpm lint:css`) — autofix left `dist/style.css` byte-identical
+- [ ] Visual regression tests with Playwright against the demo — **separate branch**; baselines must be generated on Linux (Docker/CI)
+- [x] Migrate to `defineConfig` from `eslint/config`; lint all `*.ts` incl. configs
 - [x] Use `import.meta.dirname` instead of `__dirname`
 
 ### 6. Automation
@@ -105,8 +107,8 @@ Rolldown tree-shake `src/touch.ts` out of the build.
 
 ### 7. Cleanup
 
-- [ ] Remove redundant `.npmignore` (covered by `files`)
-- [ ] Remove Tailwind/Svelte leftovers in `.vscode/` and `allowBuilds: esbuild` in `pnpm-workspace.yaml`
+- [x] Remove redundant `.npmignore` (covered by `files`)
+- [x] Remove Tailwind/Svelte leftovers in `.vscode/`, `pnpm-workspace.yaml`, `.prettierignore`
 
 ### Optional
 

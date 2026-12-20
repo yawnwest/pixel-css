@@ -1,15 +1,15 @@
 :root {
   /* Colors */
-  --color-background: #ffffff; /* page background */
+  --color-background: #fff; /* page background */
   --color-surface: #e8e8e8; /* card/panel backgrounds */
   --color-foreground: #1e1e3a; /* default text */
   --color-primary: #0078f8; /* main accent, CTAs — NES bright blue */
-  --color-neutral: #888888; /* neutral actions */
+  --color-neutral: #888; /* neutral actions */
   --color-success: #00a800; /* success — NES green */
   --color-warning: #f8b800; /* warning — NES yellow */
   --color-destructive: #d82800; /* destructive actions — NES red */
   --color-ring: #60b4fc; /* focus rings — NES light blue */
-  --color-border: #222222; /* borders, scrollbars and dividers */
+  --color-border: #222; /* borders, scrollbars and dividers */
 
   /* Typography */
   --font-pixel: 'Press Start 2P', monospace;
@@ -60,7 +60,7 @@
     --color-background: #0f0f1e;
     --color-surface: #1e1e3a;
     --color-foreground: #f4f4ff;
-    --color-border: #888888;
+    --color-border: #888;
   }
 }
 
@@ -68,12 +68,12 @@
   --color-background: #0f0f1e;
   --color-surface: #1e1e3a;
   --color-foreground: #f4f4ff;
-  --color-border: #888888;
+  --color-border: #888;
 }
 
 [data-theme='light'] {
-  --color-background: #ffffff;
+  --color-background: #fff;
   --color-surface: #e8e8e8;
   --color-foreground: #1e1e3a;
-  --color-border: #222222;
+  --color-border: #222;
 }

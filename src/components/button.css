@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: center;
   padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
-  color: #ffffff;
+  color: #fff;
   line-height: var(--leading-tight);
   transition: translate var(--duration-base) var(--ease-pixel);
 }
@@ -16,6 +16,7 @@
 .btn-neutral {
   --btn-color: var(--color-neutral);
 }
+
 .btn-destructive {
   --btn-color: var(--color-destructive);
 }
@@ -59,7 +60,7 @@
 
 .btn:active:not(:disabled)::after,
 .btn-pressing::after {
-  translate: 0px 0px;
+  translate: 0 0;
 }
 
 .btn:focus-visible {
