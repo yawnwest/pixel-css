@@ -33,8 +33,9 @@ pnpm size           # size-limit (brotli: index.js 1 kB, style.css 18 kB)
 
 ## Conventions
 
-- Package manager: pnpm. Node version is pinned in `.nvmrc` (24, LTS); keep `@types/node` on
-  the same major (Dependabot ignores its major updates; bump it together with `.nvmrc`).
+- Package manager: pnpm. Node version is pinned in `.nvmrc` (26, current LTS; move on to the
+  next LTS each October). Keep `@types/node` on the same major: Dependabot ignores its major
+  updates, so bump it together with `.nvmrc`.
 - TypeScript runs side by side: `typescript` is aliased to `@typescript/typescript6` (TS 6 API
   for typescript-eslint, which does not support TS 7 yet), `@typescript/native` is TS 7 and
   provides `tsc`. Drop the alias once typescript-eslint supports TS 7.
@@ -80,7 +81,7 @@ Rolldown tree-shake `src/touch.ts` out of the build.
 
 - [x] Minor/patch updates (vite, eslint, prettier, typescript-eslint, fontsource, …)
 - [x] Major updates: TypeScript 7, Vitest 5, commitlint 21, lint-staged 17, size-limit 14
-- [x] Pin Node 24 via `.nvmrc` (CI reads it); `@types/node` stays on 24 to match
+- [x] Pin Node via `.nvmrc` (CI reads it), now 26 LTS; `@types/node` on the same major
 
 ### 3. Bundle size
 
