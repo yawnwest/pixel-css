@@ -3,6 +3,7 @@
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
     "github.vscode-github-actions",
+    "ms-playwright.playwright",
     "stylelint.vscode-stylelint",
     "usernamehw.errorlens",
     "vitest.explorer"
