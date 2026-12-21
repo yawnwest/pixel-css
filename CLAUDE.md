@@ -9,7 +9,8 @@ Guidance for Claude Code and contributors working in this repository.
 - `src/index.css` — entry stylesheet; imports reset, theme tokens, base styles and components
 - `src/theme.css` — design tokens (colors, typography, spacing, pixel corners, motion), incl. dark mode
 - `src/components/*.css` — components (button, card, panel, stack, text, form)
-- `src/touch.ts` — small JS module for instant `:active` feedback on iOS (`.btn-pressing`)
+- `src/touch.ts` — JS module for the pressed state on touch screens (`.btn-pressing`; `:active`
+  only applies to devices with hover)
 - `src/index.ts` — JS entry: imports the CSS and the touch module
 - `src/cursors/` — custom cursors (`.aseprite` sources + exported `.png`)
 - `demo/` — demo site, deployed to GitHub Pages (`vite --mode demo`)
@@ -63,6 +64,8 @@ on linux/amd64 via Apple `container` (needs `container system start` once per bo
 `visual` uses the same image, its tag read from the lockfile. When a Playwright update or an intended
 style change breaks the job, run `pnpm test:visual:update` on that branch, look at the changed PNGs
 and commit them. On failure CI uploads the report (`playwright-report`) as an artifact.
+The script gives the container 8 CPUs and 8 GB: with the default 1 GB a run under Rosetta took
+over 30 minutes instead of under one.
 
 ## Releases
 
@@ -76,6 +79,11 @@ the rest via npm trusted publishing (OIDC).
 
 `package.json` keeps the placeholder version `0.0.0-development`; do not bump it by hand.
 The workflow file name `publish.yml` is registered on npmjs.com — do not rename it.
+
+The ruleset "Protect main" requires the checks `test`, `dependency-review`, `pr-title` and
+`visual`. They match job names: renaming a job blocks every merge until the ruleset is updated.
+
+After `publish.yml` succeeds, npm may take a few minutes to show the new version.
 
 The repo only allows squash merges, so the PR title becomes the commit on `main` and shows up
 in the generated release notes. Use a Conventional Commit as the PR title (checked
@@ -170,4 +178,13 @@ Decided after testing on a comparison page, done for 0.7.0:
       are not selectable (`user-select`, `-webkit-touch-callout`), so a long press still clicks
 - [x] Cascade layers: `pixel-css.reset`, `.theme`, `.base`, `.components`
 
+Found by the visual tests, fixed in 0.7.1:
+
+- [x] `body` and `[data-theme]` set `background-color` and `color` from the tokens (base layer):
+      `color` inherits as a resolved value, so text in a nested `data-theme` kept the outer color
+
 Decided against: grouping the generated release notes via `.github/release.yml`.
+
+Open:
+
+- [ ] Check that Dependabot handles the pnpm 12 lockfile on its first weekly run after 2026-12-20
