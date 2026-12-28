@@ -185,6 +185,6 @@ Found by the visual tests, fixed in 0.7.1:
 
 Decided against: grouping the generated release notes via `.github/release.yml`.
 
-Open:
+Checked on 2026-12-28:
 
-- [ ] Check that Dependabot handles the pnpm 12 lockfile on its first weekly run after 2026-12-20
+- [x] Dependabot handles the pnpm 12 lockfile (first weekly run on 2026-12-27, #27)
